@@ -13,6 +13,11 @@
     "downlevelIteration": true,
     "jsx": "react",
     "lib": ["es2017", "dom"],
+    "types": [
+      "node",
+      "@nativescript-dom/core-types",
+      "@nativescript-dom/react-types"
+    ],
     "baseUrl": ".",
     "paths": {
       "~/*": ["src/*"],

@@ -1,0 +1,91 @@
+diff --git a/node_modules/react-dom/cjs/react-dom-client.development.js b/node_modules/react-dom/cjs/react-dom-client.development.js
+index dd10829..1e6866d 100644
+--- a/node_modules/react-dom/cjs/react-dom-client.development.js
++++ b/node_modules/react-dom/cjs/react-dom-client.development.js
+@@ -3663,27 +3663,9 @@
+         : !1;
+     }
+     function getActiveElementDeep(containerInfo) {
+-      containerInfo =
+-        null != containerInfo &&
+-        null != containerInfo.ownerDocument &&
+-        null != containerInfo.ownerDocument.defaultView
+-          ? containerInfo.ownerDocument.defaultView
+-          : window;
+-      for (
+-        var element = getActiveElement(containerInfo.document);
+-        element instanceof containerInfo.HTMLIFrameElement;
++      containerInfo = window;
++      var element = getActiveElement(containerInfo.document);
+ 
+-      ) {
+-        try {
+-          var JSCompiler_inline_result =
+-            "string" === typeof element.contentWindow.location.href;
+-        } catch (err) {
+-          JSCompiler_inline_result = !1;
+-        }
+-        if (JSCompiler_inline_result) containerInfo = element.contentWindow;
+-        else break;
+-        element = getActiveElement(containerInfo.document);
+-      }
+       return element;
+     }
+     function hasSelectionCapabilities(elem) {
+@@ -16459,23 +16441,27 @@
+       );
+     }
+     function listenToAllSupportedEvents(rootContainerElement) {
+-      if (!rootContainerElement[listeningMarker]) {
+-        rootContainerElement[listeningMarker] = !0;
+-        allNativeEvents.forEach(function (domEventName) {
+-          "selectionchange" !== domEventName &&
+-            (nonDelegatedEvents.has(domEventName) ||
+-              listenToNativeEvent(domEventName, !1, rootContainerElement),
+-            listenToNativeEvent(domEventName, !0, rootContainerElement));
+-        });
+-        var ownerDocument =
+-          9 === rootContainerElement.nodeType
+-            ? rootContainerElement
+-            : rootContainerElement.ownerDocument;
+-        null === ownerDocument ||
+-          ownerDocument[listeningMarker] ||
+-          ((ownerDocument[listeningMarker] = !0),
+-          listenToNativeEvent("selectionchange", !1, ownerDocument));
+-      }
++      /**
++       * Remove event listeners for all supported events. As they aren't required for NativeScript
++       */
++
++      // if (!rootContainerElement[listeningMarker]) {
++      //   rootContainerElement[listeningMarker] = !0;
++      //   allNativeEvents.forEach(function (domEventName) {
++      //     "selectionchange" !== domEventName &&
++      //       (nonDelegatedEvents.has(domEventName) ||
++      //         listenToNativeEvent(domEventName, !1, rootContainerElement),
++      //       listenToNativeEvent(domEventName, !0, rootContainerElement));
++      //   });
++      //   var ownerDocument =
++      //     9 === rootContainerElement.nodeType
++      //       ? rootContainerElement
++      //       : rootContainerElement.ownerDocument;
++      //   null === ownerDocument ||
++      //     ownerDocument[listeningMarker] ||
++      //     ((ownerDocument[listeningMarker] = !0),
++      //     listenToNativeEvent("selectionchange", !1, ownerDocument));
++      // }
+     }
+     function addTrappedEventListener(
+       targetContainer,
+@@ -24627,7 +24613,10 @@
+         }
+       }
+     };
+-    var globalDocument = "undefined" === typeof document ? null : document,
++    /**
++     * Force Global document = Document
++     */
++    var globalDocument = document,
+       tagCaches = null,
+       suspendedState = null,
+       LAST_PRECEDENCE = null,

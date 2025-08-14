@@ -1,11 +1,15 @@
 diff --git a/node_modules/@types/react/index.d.ts b/node_modules/@types/react/index.d.ts
-index 72c43ea..c4271cc 100644
+index 403c8ec..6880277 100644
 --- a/node_modules/@types/react/index.d.ts
 +++ b/node_modules/@types/react/index.d.ts
-@@ -2963,186 +2963,8 @@ declare global {
-         // tslint:disable-next-line:no-empty-interface
-         interface IntrinsicClassAttributes<T> extends React.ClassAttributes<T> { }
-         
+@@ -4046,191 +4046,12 @@ declare namespace React {
+             : ReactManagedAttributes<C, P>;
+ 
+         interface IntrinsicAttributes extends React.Attributes {}
++        
++        // tslint:disable-next-line:no-empty-interface
+         interface IntrinsicClassAttributes<T> extends React.ClassAttributes<T> {}
+ 
 +        // tslint:disable-next-line:no-empty-interface
          interface IntrinsicElements {
 -            // HTML
@@ -21,12 +25,13 @@ index 72c43ea..c4271cc 100644
 -            bdi: React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement>;
 -            bdo: React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement>;
 -            big: React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement>;
--            blockquote: React.DetailedHTMLProps<React.BlockquoteHTMLAttributes<HTMLElement>, HTMLElement>;
+-            blockquote: React.DetailedHTMLProps<React.BlockquoteHTMLAttributes<HTMLQuoteElement>, HTMLQuoteElement>;
 -            body: React.DetailedHTMLProps<React.HTMLAttributes<HTMLBodyElement>, HTMLBodyElement>;
 -            br: React.DetailedHTMLProps<React.HTMLAttributes<HTMLBRElement>, HTMLBRElement>;
 -            button: React.DetailedHTMLProps<React.ButtonHTMLAttributes<HTMLButtonElement>, HTMLButtonElement>;
 -            canvas: React.DetailedHTMLProps<React.CanvasHTMLAttributes<HTMLCanvasElement>, HTMLCanvasElement>;
 -            caption: React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement>;
+-            center: React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement>;
 -            cite: React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement>;
 -            code: React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement>;
 -            col: React.DetailedHTMLProps<React.ColHTMLAttributes<HTMLTableColElement>, HTMLTableColElement>;
@@ -34,8 +39,8 @@ index 72c43ea..c4271cc 100644
 -            data: React.DetailedHTMLProps<React.DataHTMLAttributes<HTMLDataElement>, HTMLDataElement>;
 -            datalist: React.DetailedHTMLProps<React.HTMLAttributes<HTMLDataListElement>, HTMLDataListElement>;
 -            dd: React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement>;
--            del: React.DetailedHTMLProps<React.DelHTMLAttributes<HTMLElement>, HTMLElement>;
--            details: React.DetailedHTMLProps<React.DetailsHTMLAttributes<HTMLElement>, HTMLElement>;
+-            del: React.DetailedHTMLProps<React.DelHTMLAttributes<HTMLModElement>, HTMLModElement>;
+-            details: React.DetailedHTMLProps<React.DetailsHTMLAttributes<HTMLDetailsElement>, HTMLDetailsElement>;
 -            dfn: React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement>;
 -            dialog: React.DetailedHTMLProps<React.DialogHTMLAttributes<HTMLDialogElement>, HTMLDialogElement>;
 -            div: React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>;
@@ -76,7 +81,7 @@ index 72c43ea..c4271cc 100644
 -            menu: React.DetailedHTMLProps<React.MenuHTMLAttributes<HTMLElement>, HTMLElement>;
 -            menuitem: React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement>;
 -            meta: React.DetailedHTMLProps<React.MetaHTMLAttributes<HTMLMetaElement>, HTMLMetaElement>;
--            meter: React.DetailedHTMLProps<React.MeterHTMLAttributes<HTMLElement>, HTMLElement>;
+-            meter: React.DetailedHTMLProps<React.MeterHTMLAttributes<HTMLMeterElement>, HTMLMeterElement>;
 -            nav: React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement>;
 -            noindex: React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement>;
 -            noscript: React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement>;
@@ -84,7 +89,7 @@ index 72c43ea..c4271cc 100644
 -            ol: React.DetailedHTMLProps<React.OlHTMLAttributes<HTMLOListElement>, HTMLOListElement>;
 -            optgroup: React.DetailedHTMLProps<React.OptgroupHTMLAttributes<HTMLOptGroupElement>, HTMLOptGroupElement>;
 -            option: React.DetailedHTMLProps<React.OptionHTMLAttributes<HTMLOptionElement>, HTMLOptionElement>;
--            output: React.DetailedHTMLProps<React.OutputHTMLAttributes<HTMLElement>, HTMLElement>;
+-            output: React.DetailedHTMLProps<React.OutputHTMLAttributes<HTMLOutputElement>, HTMLOutputElement>;
 -            p: React.DetailedHTMLProps<React.HTMLAttributes<HTMLParagraphElement>, HTMLParagraphElement>;
 -            param: React.DetailedHTMLProps<React.ParamHTMLAttributes<HTMLParamElement>, HTMLParamElement>;
 -            picture: React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement>;
@@ -96,6 +101,7 @@ index 72c43ea..c4271cc 100644
 -            ruby: React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement>;
 -            s: React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement>;
 -            samp: React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement>;
+-            search: React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement>;
 -            slot: React.DetailedHTMLProps<React.SlotHTMLAttributes<HTMLSlotElement>, HTMLSlotElement>;
 -            script: React.DetailedHTMLProps<React.ScriptHTMLAttributes<HTMLScriptElement>, HTMLScriptElement>;
 -            section: React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement>;
@@ -116,7 +122,7 @@ index 72c43ea..c4271cc 100644
 -            tfoot: React.DetailedHTMLProps<React.HTMLAttributes<HTMLTableSectionElement>, HTMLTableSectionElement>;
 -            th: React.DetailedHTMLProps<React.ThHTMLAttributes<HTMLTableHeaderCellElement>, HTMLTableHeaderCellElement>;
 -            thead: React.DetailedHTMLProps<React.HTMLAttributes<HTMLTableSectionElement>, HTMLTableSectionElement>;
--            time: React.DetailedHTMLProps<React.TimeHTMLAttributes<HTMLElement>, HTMLElement>;
+-            time: React.DetailedHTMLProps<React.TimeHTMLAttributes<HTMLTimeElement>, HTMLTimeElement>;
 -            title: React.DetailedHTMLProps<React.HTMLAttributes<HTMLTitleElement>, HTMLTitleElement>;
 -            tr: React.DetailedHTMLProps<React.HTMLAttributes<HTMLTableRowElement>, HTMLTableRowElement>;
 -            track: React.DetailedHTMLProps<React.TrackHTMLAttributes<HTMLTrackElement>, HTMLTrackElement>;
@@ -167,7 +173,7 @@ index 72c43ea..c4271cc 100644
 -            foreignObject: React.SVGProps<SVGForeignObjectElement>;
 -            g: React.SVGProps<SVGGElement>;
 -            image: React.SVGProps<SVGImageElement>;
--            line: React.SVGProps<SVGLineElement>;
+-            line: React.SVGLineElementAttributes<SVGLineElement>;
 -            linearGradient: React.SVGProps<SVGLinearGradientElement>;
 -            marker: React.SVGProps<SVGMarkerElement>;
 -            mask: React.SVGProps<SVGMaskElement>;
@@ -179,10 +185,11 @@ index 72c43ea..c4271cc 100644
 -            polyline: React.SVGProps<SVGPolylineElement>;
 -            radialGradient: React.SVGProps<SVGRadialGradientElement>;
 -            rect: React.SVGProps<SVGRectElement>;
+-            set: React.SVGProps<SVGSetElement>;
 -            stop: React.SVGProps<SVGStopElement>;
 -            switch: React.SVGProps<SVGSwitchElement>;
 -            symbol: React.SVGProps<SVGSymbolElement>;
--            text: React.SVGProps<SVGTextElement>;
+-            text: React.SVGTextElementAttributes<SVGTextElement>;
 -            textPath: React.SVGProps<SVGTextPathElement>;
 -            tspan: React.SVGProps<SVGTSpanElement>;
 -            use: React.SVGProps<SVGUseElement>;
